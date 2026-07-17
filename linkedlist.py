@@ -9,13 +9,31 @@ class LinkedList:
         self.head = None
 
     def __repr__(self):
-        pass
+        if self.head is None:
+            return "[]"
 
-    def __contains__(self):
-        pass
+        nodes = []
+        last = self.head
+        while last is not None:
+            nodes.append(str(last.value))
+            last = last.next
+        return "[ " + " -> ".join(nodes) + " ]"
+
+    def __contains__(self, value):
+        last = self.head
+        while last is not None:
+            if last.value == value:
+                return True
+            last = last.next
+        return False
 
     def __len__(self):
-        pass
+        last = self.head
+        counter = 0
+        while last is not False:
+            counter += 1
+            last = last.next
+        return counter
 
     def append(self, value):
         if self.head is None:
@@ -34,25 +52,74 @@ class LinkedList:
     def insert(self, value, index):
         if index == 0:
             self.prepend(value)
-        else :
-            if self.head is None
+        else:
+            if self.head is None:
                 raise ValueError("Index head empty")
-            else :
+            else:
                 last = self.head
-                for i in range(index -1):
+
+                for i in range(index - 1):
                     if last.next is None:
-                        raise ValueError("Index head empty")
+                        raise IndexError("Index head empty")
                     last = last.next
                 new_node = Node(value)
-                new_node.next = last_next
-                last_next = new_node
-            
+                new_node.next = last.next
+                last.next = new_node
 
     def delete(self, value):
-        pass
+        last = self.head
+        if last is None:
+            return
+        if last.value == value:
+            self.head = last.next
+            return
+        while last.next is not None:
+            if last.next.value == value:
+                last.next = last.next.next
+                return
+            last = last.next
 
     def pop(self, index):
-        pass
+        if self.head is None:
+            raise IndexError("Index head empty")
+
+        if index == 0:
+            popped_value = self.head.value
+            self.head = self.head.next
+            return popped_value
+        last = self.head
+        for i in range(index - 1):
+            if last.next is None or last.next.next is None:
+                raise IndexError("Index head empty")
+            last = last.next
+            popped_value = last.next.value
+            last.next = last.next.next
+            return popped_value
 
     def get(self, index):
-        pass
+        if self.head is None:
+            raise ValueError("Index head empty")
+        else:
+            last = self.head
+            for i in range(index):
+                if last.next is None:
+                    raise ValueError("Index head empty")
+                last = last.next
+            return last.value
+
+
+if __name__ == "__main__":
+    ll = LinkedList()
+    ll.append(10)
+    ll.append(50)
+    ll.append(45)
+    ll.append(88)
+    ll.append(66)
+
+    ll.prepend(100)
+
+    ll.insert(78, 2)
+
+    ll.delete(88)
+
+    print(ll)
